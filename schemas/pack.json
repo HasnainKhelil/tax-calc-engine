@@ -1,0 +1,440 @@
+{
+  "$defs": {
+    "Band": {
+      "additionalProperties": false,
+      "properties": {
+        "lower": {
+          "pattern": "^-?[0-9]{1,24}(\\.[0-9]{1,14})?$",
+          "title": "Lower",
+          "type": "string"
+        },
+        "rate": {
+          "pattern": "^-?[0-9]{1,24}(\\.[0-9]{1,14})?$",
+          "title": "Rate",
+          "type": "string"
+        },
+        "upper": {
+          "anyOf": [
+            {
+              "pattern": "^-?[0-9]{1,24}(\\.[0-9]{1,14})?$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Upper"
+        }
+      },
+      "required": [
+        "lower",
+        "upper",
+        "rate"
+      ],
+      "title": "Band",
+      "type": "object"
+    },
+    "Expr": {
+      "additionalProperties": false,
+      "properties": {
+        "args": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Expr"
+          },
+          "title": "Args",
+          "type": "array"
+        },
+        "bands": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Band"
+          },
+          "title": "Bands",
+          "type": "array"
+        },
+        "key": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Key"
+        },
+        "op": {
+          "enum": [
+            "gross",
+            "constant",
+            "number",
+            "lookup",
+            "brackets",
+            "if",
+            "min",
+            "max",
+            "clamp",
+            "proportion",
+            "weighted_sum",
+            "add",
+            "sub",
+            "mul",
+            "gt",
+            "ge",
+            "lt",
+            "le",
+            "eq",
+            "and",
+            "or",
+            "not",
+            "is",
+            "before"
+          ],
+          "title": "Op",
+          "type": "string"
+        },
+        "table": {
+          "default": [],
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              {
+                "pattern": "^-?[0-9]{1,24}(\\.[0-9]{1,14})?$",
+                "type": "string"
+              }
+            ],
+            "type": "array"
+          },
+          "title": "Table",
+          "type": "array"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        }
+      },
+      "required": [
+        "op"
+      ],
+      "title": "Expr",
+      "type": "object"
+    },
+    "Rule": {
+      "additionalProperties": false,
+      "properties": {
+        "explanation": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Explanation",
+          "type": "string"
+        },
+        "formula": {
+          "$ref": "#/$defs/Expr"
+        },
+        "kind": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Kind",
+          "type": "string"
+        },
+        "priority_tier": {
+          "enum": [
+            "base_domestic_rule",
+            "status_or_holding_override",
+            "treaty_dtt_override",
+            "anti_abuse_or_missing_doc_fallback"
+          ],
+          "title": "Priority Tier",
+          "type": "string"
+        },
+        "rounding_mode": {
+          "enum": [
+            "ROUND_HALF_UP",
+            "ROUND_HALF_EVEN",
+            "ROUND_FLOOR",
+            "ROUND_CEILING"
+          ],
+          "title": "Rounding Mode",
+          "type": "string"
+        },
+        "rule_id": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "scale": {
+          "maximum": 8,
+          "minimum": 0,
+          "title": "Scale",
+          "type": "integer"
+        },
+        "when": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Expr"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "rule_id",
+        "kind",
+        "priority_tier",
+        "formula",
+        "explanation",
+        "rounding_mode",
+        "scale"
+      ],
+      "title": "Rule",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "authority": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Authority",
+      "type": "string"
+    },
+    "bounds": {
+      "default": [],
+      "items": {
+        "maxItems": 3,
+        "minItems": 3,
+        "prefixItems": [
+          {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          {
+            "pattern": "^-?[0-9]{1,24}(\\.[0-9]{1,14})?$",
+            "type": "string"
+          },
+          {
+            "pattern": "^-?[0-9]{1,24}(\\.[0-9]{1,14})?$",
+            "type": "string"
+          }
+        ],
+        "type": "array"
+      },
+      "title": "Bounds",
+      "type": "array"
+    },
+    "choices": {
+      "default": [],
+      "items": {
+        "maxItems": 2,
+        "minItems": 2,
+        "prefixItems": [
+          {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          {
+            "items": {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            "type": "array"
+          }
+        ],
+        "type": "array"
+      },
+      "title": "Choices",
+      "type": "array"
+    },
+    "currency": {
+      "pattern": "^[A-Z]{3}$",
+      "title": "Currency",
+      "type": "string"
+    },
+    "effective_from": {
+      "format": "date",
+      "title": "Effective From",
+      "type": "string"
+    },
+    "effective_to": {
+      "format": "date",
+      "title": "Effective To",
+      "type": "string"
+    },
+    "enacted_date": {
+      "format": "date",
+      "title": "Enacted Date",
+      "type": "string"
+    },
+    "forbidden_pairs": {
+      "default": [],
+      "items": {
+        "maxItems": 4,
+        "minItems": 4,
+        "prefixItems": [
+          {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          }
+        ],
+        "type": "array"
+      },
+      "title": "Forbidden Pairs",
+      "type": "array"
+    },
+    "jurisdiction": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Jurisdiction",
+      "type": "string"
+    },
+    "last_verified": {
+      "format": "date",
+      "title": "Last Verified",
+      "type": "string"
+    },
+    "requirements": {
+      "default": [],
+      "items": {
+        "maxItems": 2,
+        "minItems": 2,
+        "prefixItems": [
+          {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          }
+        ],
+        "type": "array"
+      },
+      "title": "Requirements",
+      "type": "array"
+    },
+    "rules": {
+      "items": {
+        "$ref": "#/$defs/Rule"
+      },
+      "minItems": 1,
+      "title": "Rules",
+      "type": "array"
+    },
+    "settings": {
+      "items": {
+        "maxItems": 2,
+        "minItems": 2,
+        "prefixItems": [
+          {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          }
+        ],
+        "type": "array"
+      },
+      "title": "Settings",
+      "type": "array"
+    },
+    "source_url": {
+      "pattern": "^https://\\S+$",
+      "title": "Source Url",
+      "type": "string"
+    },
+    "statutory_citation": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Statutory Citation",
+      "type": "string"
+    },
+    "tax_year": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Tax Year",
+      "type": "string"
+    },
+    "verification_status": {
+      "enum": [
+        "illustrative",
+        "community_verified",
+        "adviser_reviewed"
+      ],
+      "title": "Verification Status",
+      "type": "string"
+    },
+    "version": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "jurisdiction",
+    "tax_year",
+    "version",
+    "effective_from",
+    "effective_to",
+    "enacted_date",
+    "currency",
+    "authority",
+    "statutory_citation",
+    "source_url",
+    "last_verified",
+    "verification_status",
+    "settings",
+    "rules"
+  ],
+  "title": "Pack",
+  "type": "object"
+}

@@ -1,0 +1,4 @@
+issuer_country,investor_domicile,entity_type,income_type,as_of_date,currency,capital,gross_return,distribution,statutory_rate,eligible,documented,lob,ppt,method,discount_rate,lag_days
+us,uk,corporate,dividend,2026-12-17,USD,10000,1200,1000,0.30,true,false,true,true,,0,0
+us,uk,corporate,dividend,2026-12-17,USD,10000,1200,1000,0.30,true,true,true,true,relief_at_source,0,0
+us,uk,corporate,dividend,2026-12-17,USD,10000,1200,1000,0.30,true,true,true,true,standard_reclaim,0.10,365

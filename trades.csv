@@ -1,0 +1,6 @@
+id,day,symbol,account,currency,action,quantity,amount
+A,2025-01-01,ABC,main,GBP,BUY,20,200
+B,2025-11-01,ABC,main,GBP,SELL,5,80
+C,2026-06-01,ABC,main,GBP,SELL,10,200
+D,2026-06-01,ABC,main,GBP,BUY,2,30
+E,2026-06-30,ABC,main,GBP,BUY,3,36

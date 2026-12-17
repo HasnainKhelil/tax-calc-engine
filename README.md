@@ -9,9 +9,48 @@
 A Python library for replaying tax scenarios with dated rules. Each receipt includes the inputs, applied overrides, calculation steps and SHA-256 digests. Runs locally without a database or network calls.
 
 > [!WARNING]
-> Phase 2 research preview. All domestic and treaty packs are illustrative. See [review policy and limitations](DISCLAIMER.md) before using the results.
+> Phase 3 research preview. All domestic and treaty packs are illustrative. See [review policy and limitations](DISCLAIMER.md) before using the results.
 
-## Portfolio engines · 0.2
+![Three illustrative after-tax returns showing a $13.64 cost of delay](illustration.svg)
+
+[Open the illustrated workpaper](illustration.xlsx) · [Cash-flow inputs](cashflows.csv) · [Sample trades](trades.csv)
+
+## Run the CLI and API
+
+From the repository root, install the desired extras. The core works without them.
+
+```sh
+python -m pip install ".[cli,api,excel,data]"
+tax-engine simulate-wht --input cashflows.csv --output flows.jsonl
+tax-engine verify-audit --audit flows.jsonl
+tax-engine report --audit flows.jsonl --output report.xlsx
+tax-engine report --audit flows.jsonl --schedule 1042-S --output withholding.csv
+tax-engine batch-run --input trades.csv --jurisdiction uk --as-of 2026-12-17 --lot-method hmrc_s104 --audit-out audit.jsonl
+tax-engine diff --input trades.csv --from-date 2025-12-01 --to-date 2026-12-01 --output delta.csv
+tax-engine validate-rules
+tax-engine validate-rules --path tax_calc_engine/treaties
+python -m uvicorn tax_calc_engine.api:app --host 127.0.0.1 --port 8000
+```
+
+Open [interactive docs](http://127.0.0.1:8000/docs). This stateless service has no authentication. Keep it local or provide access controls, rate limits and request limits at your gateway. X-Request-Hash checks canonical input. Idempotency-Key is echoed for correlation. There is no persistent deduplication.
+
+| Method | Path under /v1 | JSON input |
+|---|---|---|
+| POST | /tax/calculate | request, as_of_date, optional knowledge_date |
+| POST | /returns/simulate | Cashflow |
+| POST | /lots/match | Portfolio |
+| POST | /minimum or /losses | Minimum or LossPlan |
+| POST | /scenarios/diff | left and right receipts |
+| POST | /audit/verify | result containing one receipt |
+| GET | /rules | Domestic catalogue and hashes |
+
+```json
+{"request":{"jurisdiction":"uk","kind":"income","gross":{"amount":"50000","currency":"GBP"}},"as_of_date":"2026-12-17"}
+```
+
+Use decimal strings and ISO dates. For domestic batches supply kind, amount, currency and jurisdiction plus any fact columns. For trades the lot method controls matching. The jurisdiction flag does not calculate additional tax on realized gains. Use --wash for US wash matching. CSV and Parquet stream independent rows. Portfolio matching retains history for forward purchases and Excel holds the workbook in memory. Use JSONL for full precision and replay. CSV schedules 8949, SA108 and 1042-S are draft column mappings only. Check dates, eligibility, currency and basis adjustments independently before use.
+
+## Portfolio engines
 
 [Run the portfolio examples](PORTFOLIO.md) · [Inspect treaty data](tax_calc_engine/treaties) · [Review the tests](tests/test_portfolio.py)
 
@@ -114,8 +153,3 @@ python -m build
 
 Run `python validate.py --write` after an intentional model change. Review the schema diff and add boundary cases with primary citations before submitting a rule.
 
-## Roadmap
-
-Phase 3 adds FastAPI, CLI, batch processing and workpapers. Optional dependency groups reserve those environments. No service, filing adapter or CLI ships in this milestone.
-
-[MIT license](LICENSE) · [Review policy](DISCLAIMER.md)

@@ -1,0 +1,4 @@
+name,jurisdiction,kind,date,amount
+UK income,uk,income,2026-12-17,50000
+Pakistan salary,pk,salary,2026-12-17,2400000
+US single,us,income_single,2026-12-17,50400

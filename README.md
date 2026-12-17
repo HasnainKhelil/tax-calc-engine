@@ -15,6 +15,19 @@ A Python library for replaying tax scenarios with dated rules. Each receipt incl
 
 [Open the illustrated workpaper](illustration.xlsx) · [Cash-flow inputs](cashflows.csv) · [Sample trades](trades.csv)
 
+## Desktop app
+
+[Download the Windows x64 installer](https://github.com/HasnainKhelil/tax-calc-engine/releases/download/v0.4.0/TaxCalcEngine-Setup-0.4.0.exe) · [Sample scenarios](scenarios.csv)
+
+Open **Tax Calc Engine** from the desktop or Start menu. The unsigned installer runs per user. For Python 3.11+ with Tk, run these commands instead.
+
+~~~sh
+python -m pip install -U "tax-calc-engine[desktop]"
+tax-desktop
+~~~
+
+Select a bar to inspect a receipt. Clear the two startup examples before preparing your own reports. Enter a market, calculation, ISO date, gross amount and any required facts such as **prior_taxable=12000**. The chart compares effective rates across currencies without adding amounts together. Import appends rows from CSV or the first XLSX sheet. Include jurisdiction, kind, date and amount, with optional name, currency, fees and individual fact columns. Use plain values without formulas. Excel and PDF include all scenarios in the session. Export before closing. The desktop covers domestic calculations. Portfolio workflows remain available through the API and CLI. Desktop 0.4.0 retains engine 0.3.0 for receipt compatibility.
+
 ## Run the CLI and API
 
 From the repository root, install the desired extras. The core works without them.

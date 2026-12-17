@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tax-calc-engine"
-version = "0.3.0"
+version = "0.4.0"
 description = "Replayable tax calculations with dated rules and verifiable traces"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -14,14 +14,19 @@ dependencies = ["pydantic>=2.10,<3","PyYAML>=6.0.2","rfc8785>=0.1.4,<1"]
 [project.scripts]
 tax-engine = "tax_calc_engine.cli:main"
 
+[project.gui-scripts]
+tax-desktop = "tax_desktop:main"
+
 [project.optional-dependencies]
-dev = ["hypothesis","fastapi","httpx","typer","rich","openpyxl","pyarrow","pytest","pytest-cov","ruff","mypy","types-PyYAML","jsonschema","types-jsonschema","build","pip-audit"]
+desktop = ["openpyxl", "reportlab", "defusedxml"]
+dev = ["reportlab","defusedxml","hypothesis","fastapi","httpx","typer","rich","openpyxl","pyarrow","pytest","pytest-cov","ruff","mypy","types-PyYAML","jsonschema","types-jsonschema","build","pip-audit"]
 api = ["fastapi","uvicorn"]
 cli = ["typer>=0.16","rich"]
 excel = ["openpyxl"]
 data = ["pyarrow"]
 
 [tool.setuptools]
+py-modules = ["tax_desktop"]
 packages = ["tax_calc_engine", "tax_calc_engine.packs", "tax_calc_engine.treaties"]
 
 [tool.setuptools.package-data]
@@ -33,3 +38,5 @@ files = ["tax_calc_engine","tests"]
 
 [tool.ruff]
 line-length = 96
+
+

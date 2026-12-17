@@ -122,6 +122,9 @@ def verify_audit_trail(result: Record | TaxResult, *, path: Path | None = None) 
                 replay = diff_scenarios(a, b, timestamp=stamp)
             case _:
                 return False
+        if result.engine_version == "0.2.0":
+            replay = replay.model_copy(update={"engine_version": "0.2.0"})
+            replay = replay.model_copy(update={"receipt_hash": replay.checksum()})
         return replay == result
     except (ValueError, TypeError, KeyError, ArithmeticError, OSError, YAMLError):
         return False

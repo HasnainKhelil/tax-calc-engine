@@ -14,7 +14,7 @@ T = TypeVar("T")
 ZERO = Decimal(0)
 ONE = Decimal(1)
 
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 
 
 def precise(fn: Callable[P, T]) -> Callable[P, T]:

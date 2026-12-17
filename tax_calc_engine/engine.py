@@ -200,8 +200,8 @@ def verify_audit_trail(result: TaxResult, *, path: Path = PACKS) -> bool:
             path=path,
             timestamp=result.timestamp,
         )
-        if result.engine_version == "0.1.0":
-            replay = replay.model_copy(update={"engine_version": "0.1.0"})
+        if result.engine_version in ("0.1.0", "0.2.0"):
+            replay = replay.model_copy(update={"engine_version": result.engine_version})
             replay = replay.model_copy(update={"receipt_hash": replay.checksum()})
         return replay == result
     except (ValueError, ArithmeticError, OSError, TypeError, YAMLError):

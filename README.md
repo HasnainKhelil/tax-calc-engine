@@ -9,7 +9,19 @@
 A Python library for replaying tax scenarios with dated rules. Each receipt includes the inputs, applied overrides, calculation steps and SHA-256 digests. Runs locally without a database or network calls.
 
 > [!WARNING]
-> Phase 1 research preview. All four packs are illustrative. See [review policy and limitations](DISCLAIMER.md) before using the results.
+> Phase 2 research preview. All domestic and treaty packs are illustrative. See [review policy and limitations](DISCLAIMER.md) before using the results.
+
+## Portfolio engines · 0.2
+
+[Run the portfolio examples](PORTFOLIO.md) · [Inspect treaty data](tax_calc_engine/treaties) · [Review the tests](tests/test_portfolio.py)
+
+| Decision | Python entry point | Result |
+|---|---|---|
+| Which shares were sold? | run_tax_lots | Dual ledgers, matched basis, wash deferrals and realized gains |
+| What does a delayed refund cost? | simulate_after_tax_return | Cash today, reclaim value and annualized tax drag |
+| Which loss expires first? | allocate_losses | Annual utilization and remaining balances |
+| What remains after domestic top-up? | calculate_minimum_tax | ETR, QDMTT, residual top-up and CAMT scenarios |
+| Why did the result move? | diff_scenarios | Replayable line-by-line attribution |
 
 ## Replay a withholding decision
 
@@ -104,6 +116,6 @@ Run `python validate.py --write` after an intentional model change. Review the s
 
 ## Roadmap
 
-Phase 2 adds portfolio lots, corporate actions, loss vintages, treaty matrices, reclaim valuation, scenario comparisons and minimum tax. Phase 3 adds FastAPI, CLI, batch processing and workpapers. Optional dependency groups reserve those environments. No service, filing adapter or CLI ships in this milestone.
+Phase 3 adds FastAPI, CLI, batch processing and workpapers. Optional dependency groups reserve those environments. No service, filing adapter or CLI ships in this milestone.
 
 [MIT license](LICENSE) · [Review policy](DISCLAIMER.md)

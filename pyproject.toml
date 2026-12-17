@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tax-calc-engine"
-version = "0.1.0"
+version = "0.2.0"
 description = "Replayable tax calculations with dated rules and verifiable traces"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -22,7 +22,7 @@ data = ["pyarrow"]
 packages = ["tax_calc_engine"]
 
 [tool.setuptools.package-data]
-tax_calc_engine = ["packs/*.yaml","py.typed"]
+tax_calc_engine = ["packs/*.yaml","treaties/*.yaml","py.typed"]
 
 [tool.mypy]
 strict = true

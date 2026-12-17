@@ -5,7 +5,7 @@ import json
 from collections.abc import Iterator
 from datetime import date
 from pathlib import Path
-from typing import Any
+from typing import Annotated, Any
 
 import typer
 from rich import print
@@ -118,9 +118,9 @@ def calculate(
 
 @app.command()
 def batch_run(
-    input: Path,
-    as_of: str,
-    audit_out: Path,
+    input: Annotated[Path, typer.Option()],
+    as_of: Annotated[str, typer.Option()],
+    audit_out: Annotated[Path, typer.Option()],
     jurisdiction: str = "",
     lot_method: str = "FIFO",
     wash: bool = False,
@@ -133,7 +133,10 @@ def batch_run(
 
 @app.command()
 def simulate_wht(
-    input: Path, output: Path, investor_domicile: str = "", entity_type: str = ""
+    input: Annotated[Path, typer.Option()],
+    output: Annotated[Path, typer.Option()],
+    investor_domicile: str = "",
+    entity_type: str = "",
 ) -> None:
     """Simulate dividend and interest cash flows."""
 
@@ -171,9 +174,9 @@ def simulate_wht(
 
 @app.command()
 def diff(
-    input: Path,
-    from_date: str,
-    to_date: str,
+    input: Annotated[Path, typer.Option()],
+    from_date: Annotated[str, typer.Option()],
+    to_date: Annotated[str, typer.Option()],
     jurisdiction: str = "",
     lot_method: str = "FIFO",
     to_method: str = "",
@@ -231,14 +234,18 @@ def receipts(path: Path) -> Iterator[Result]:
 
 
 @app.command()
-def verify_audit(audit: Path) -> None:
+def verify_audit(audit: Annotated[Path, typer.Option()]) -> None:
     """Replay a JSON receipt or JSONL batch."""
     count = sum(1 for _ in receipts(audit))
     print(f"[green]PASS[/green] {count} receipts")
 
 
 @app.command()
-def report(audit: Path, output: Path, schedule: str | None = None) -> None:
+def report(
+    audit: Annotated[Path, typer.Option()],
+    output: Annotated[Path, typer.Option()],
+    schedule: str | None = None,
+) -> None:
     """Export verified receipts to workpapers, summary or schedule CSV."""
     if audit.resolve() == output.resolve():
         raise ValueError("Choose a separate output")

@@ -1,0 +1,43 @@
+name: Publish to PyPI
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: |
+          pip install -U pip setuptools wheel
+          pip install -e ".[dev]" twine
+          python validate.py
+          ruff check
+          ruff format --check
+          mypy --strict tax_calc_engine tests validate.py
+          pytest -q
+          python -m build
+          twine check --strict dist/*
+          pip install --force-reinstall --no-deps dist/*.whl
+          cd "$RUNNER_TEMP"
+          tax-engine validate-rules
+          tax-engine simulate-wht --input "$GITHUB_WORKSPACE/cashflows.csv" --output illustrated.xlsx
+          test -s illustrated.xlsx
+      - uses: actions/upload-artifact@v7
+        with:
+          name: distributions
+          path: dist/
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: distributions
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1

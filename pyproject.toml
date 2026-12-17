@@ -19,7 +19,7 @@ excel = ["openpyxl"]
 data = ["pyarrow"]
 
 [tool.setuptools]
-packages = ["tax_calc_engine"]
+packages = ["tax_calc_engine", "tax_calc_engine.packs", "tax_calc_engine.treaties"]
 
 [tool.setuptools.package-data]
 tax_calc_engine = ["packs/*.yaml","treaties/*.yaml","py.typed"]

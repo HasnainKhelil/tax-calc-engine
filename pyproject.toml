@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tax-calc-engine"
+version = "0.1.0"
+description = "Replayable tax calculations with dated rules and verifiable traces"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = ["pydantic>=2.10,<3","PyYAML>=6.0.2","rfc8785>=0.1.4,<1"]
+
+[project.optional-dependencies]
+dev = ["pytest","pytest-cov","ruff","mypy","types-PyYAML","jsonschema","types-jsonschema","build","pip-audit"]
+api = ["fastapi","uvicorn"]
+cli = ["typer","rich"]
+excel = ["openpyxl"]
+data = ["pyarrow"]
+
+[tool.setuptools]
+packages = ["tax_calc_engine"]
+
+[tool.setuptools.package-data]
+tax_calc_engine = ["packs/*.yaml","py.typed"]
+
+[tool.mypy]
+strict = true
+files = ["tax_calc_engine","tests"]
+
+[tool.ruff]
+line-length = 96

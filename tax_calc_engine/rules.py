@@ -180,7 +180,7 @@ class Pack(Model):
 
 
 @lru_cache(maxsize=32)
-def parse(raw: bytes) -> Pack:
+def decode(raw: bytes) -> str:
     if len(raw) > 1_000_000:
         raise ValueError("Oversized pack")
     depth = 0
@@ -220,7 +220,12 @@ def parse(raw: bytes) -> Pack:
         payload = json.dumps(yaml.safe_load(raw), allow_nan=False)
     except TypeError as exc:
         raise ValueError("Quote dates and use JSON-compatible scalars") from exc
-    return Pack.model_validate_json(payload)
+    return payload
+
+
+@lru_cache(maxsize=32)
+def parse(raw: bytes) -> Pack:
+    return Pack.model_validate_json(decode(raw))
 
 
 PACKS = Path(__file__).with_name("packs")

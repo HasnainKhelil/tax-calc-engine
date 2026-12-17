@@ -10,6 +10,7 @@ from yaml import YAMLError
 
 from .audit import Step, TaxResult, digest
 from .domain import Request
+from .records import VERSION
 from .rules import PACKS, Expr, Tier, resolve
 
 
@@ -180,7 +181,7 @@ def calculate_tax(
         pack_hash=fingerprint,
         treaty_hash=treaty,
         trace_hash=digest([s.model_dump(mode="json") for s in trace]),
-        engine_version="0.1.0",
+        engine_version=VERSION,
         timestamp=stamp.astimezone(UTC),
         tie_out="PASS" if ok else "FAIL",
         receipt_hash="",
@@ -199,6 +200,9 @@ def verify_audit_trail(result: TaxResult, *, path: Path = PACKS) -> bool:
             path=path,
             timestamp=result.timestamp,
         )
+        if result.engine_version == "0.1.0":
+            replay = replay.model_copy(update={"engine_version": "0.1.0"})
+            replay = replay.model_copy(update={"receipt_hash": replay.checksum()})
         return replay == result
     except (ValueError, ArithmeticError, OSError, TypeError, YAMLError):
         return False

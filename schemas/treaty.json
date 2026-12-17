@@ -1,0 +1,184 @@
+{
+  "$defs": {
+    "TreatyRow": {
+      "additionalProperties": false,
+      "properties": {
+        "cfi_intermediary": {
+          "title": "Cfi Intermediary",
+          "type": "boolean"
+        },
+        "entity_type": {
+          "enum": [
+            "individual",
+            "corporate",
+            "pension",
+            "sovereign",
+            "ucits",
+            "fund",
+            "charity"
+          ],
+          "title": "Entity Type",
+          "type": "string"
+        },
+        "etrc_present": {
+          "title": "Etrc Present",
+          "type": "boolean"
+        },
+        "income_type": {
+          "enum": [
+            "dividend",
+            "interest"
+          ],
+          "title": "Income Type",
+          "type": "string"
+        },
+        "investor_domicile": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Investor Domicile",
+          "type": "string"
+        },
+        "issuer_country": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Issuer Country",
+          "type": "string"
+        },
+        "rate": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "decimal_places": 14,
+          "ge": 0,
+          "le": 1,
+          "max_digits": 38,
+          "title": "Rate"
+        },
+        "relief_method": {
+          "enum": [
+            "relief_at_source",
+            "quick_refund",
+            "standard_reclaim",
+            "exempt"
+          ],
+          "title": "Relief Method",
+          "type": "string"
+        }
+      },
+      "required": [
+        "issuer_country",
+        "investor_domicile",
+        "entity_type",
+        "income_type",
+        "rate",
+        "relief_method",
+        "etrc_present",
+        "cfi_intermediary"
+      ],
+      "title": "TreatyRow",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "authority": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Authority",
+      "type": "string"
+    },
+    "currency": {
+      "pattern": "^[A-Z]{3}$",
+      "title": "Currency",
+      "type": "string"
+    },
+    "effective_from": {
+      "format": "date",
+      "title": "Effective From",
+      "type": "string"
+    },
+    "effective_to": {
+      "format": "date",
+      "title": "Effective To",
+      "type": "string"
+    },
+    "enacted_date": {
+      "format": "date",
+      "title": "Enacted Date",
+      "type": "string"
+    },
+    "jurisdiction": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Jurisdiction",
+      "type": "string"
+    },
+    "last_verified": {
+      "format": "date",
+      "title": "Last Verified",
+      "type": "string"
+    },
+    "rows": {
+      "items": {
+        "$ref": "#/$defs/TreatyRow"
+      },
+      "minItems": 1,
+      "title": "Rows",
+      "type": "array"
+    },
+    "source_url": {
+      "pattern": "^https://\\S+$",
+      "title": "Source Url",
+      "type": "string"
+    },
+    "statutory_citation": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Statutory Citation",
+      "type": "string"
+    },
+    "tax_year": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Tax Year",
+      "type": "string"
+    },
+    "verification_status": {
+      "enum": [
+        "illustrative",
+        "community_verified",
+        "adviser_reviewed"
+      ],
+      "title": "Verification Status",
+      "type": "string"
+    },
+    "version": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "jurisdiction",
+    "tax_year",
+    "version",
+    "effective_from",
+    "effective_to",
+    "enacted_date",
+    "currency",
+    "authority",
+    "statutory_citation",
+    "source_url",
+    "last_verified",
+    "verification_status",
+    "rows"
+  ],
+  "title": "Treaty",
+  "type": "object"
+}

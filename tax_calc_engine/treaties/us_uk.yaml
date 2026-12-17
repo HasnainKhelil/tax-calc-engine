@@ -1,0 +1,76 @@
+{
+  "jurisdiction": "us",
+  "tax_year": "2026",
+  "effective_from": "2026-01-01",
+  "effective_to": "2026-12-31",
+  "enacted_date": "2003-03-31",
+  "currency": "USD",
+  "authority": "US–UK Convention",
+  "statutory_citation": "US–UK Convention Articles 10, 11 and 23. IRC 1441 and 1442",
+  "source_url": "https://www.gov.uk/government/publications/usa-tax-treaties/2001-uk-usa-double-taxation-convention-as-amended-by-the-2002-protocol-in-force",
+  "last_verified": "2026-12-17",
+  "verification_status": "illustrative",
+  "version": "us-uk-2026.1",
+  "rows": [
+    {
+      "issuer_country": "us",
+      "investor_domicile": "uk",
+      "entity_type": "individual",
+      "income_type": "dividend",
+      "rate": "0.15",
+      "relief_method": "relief_at_source",
+      "etrc_present": false,
+      "cfi_intermediary": false
+    },
+    {
+      "issuer_country": "us",
+      "investor_domicile": "uk",
+      "entity_type": "individual",
+      "income_type": "interest",
+      "rate": "0",
+      "relief_method": "exempt",
+      "etrc_present": false,
+      "cfi_intermediary": false
+    },
+    {
+      "issuer_country": "us",
+      "investor_domicile": "uk",
+      "entity_type": "corporate",
+      "income_type": "dividend",
+      "rate": "0.15",
+      "relief_method": "relief_at_source",
+      "etrc_present": false,
+      "cfi_intermediary": false
+    },
+    {
+      "issuer_country": "us",
+      "investor_domicile": "uk",
+      "entity_type": "corporate",
+      "income_type": "interest",
+      "rate": "0",
+      "relief_method": "exempt",
+      "etrc_present": false,
+      "cfi_intermediary": false
+    },
+    {
+      "issuer_country": "us",
+      "investor_domicile": "uk",
+      "entity_type": "pension",
+      "income_type": "dividend",
+      "rate": "0",
+      "relief_method": "exempt",
+      "etrc_present": false,
+      "cfi_intermediary": false
+    },
+    {
+      "issuer_country": "us",
+      "investor_domicile": "uk",
+      "entity_type": "pension",
+      "income_type": "interest",
+      "rate": "0",
+      "relief_method": "exempt",
+      "etrc_present": false,
+      "cfi_intermediary": false
+    }
+  ]
+}

@@ -1,0 +1,763 @@
+{
+  "jurisdiction": "us",
+  "tax_year": "2026",
+  "version": "us-2026.1",
+  "effective_from": "2026-01-01",
+  "effective_to": "2026-12-31",
+  "enacted_date": "2025-10-09",
+  "currency": "USD",
+  "authority": "IRS",
+  "statutory_citation": "Rev. Proc. 2025-32 sections 3.01, 3.03, IRC 1(h), 1441-42, US-UK Convention Art 10(2)(b)",
+  "source_url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+  "last_verified": "2026-12-17",
+  "verification_status": "illustrative",
+  "settings": [
+    [
+      "wash_days_each_side",
+      "30"
+    ],
+    [
+      "camt_rate",
+      "0.15"
+    ],
+    [
+      "afsi_threshold",
+      "1000000000"
+    ],
+    [
+      "equivalent",
+      "871(m)"
+    ],
+    [
+      "report",
+      "1042-S"
+    ],
+    [
+      "treaty",
+      "https://www.irs.gov/businesses/international-businesses/united-kingdom-uk-tax-treaty-documents"
+    ],
+    [
+      "documentation",
+      "https://www.irs.gov/instructions/iw8bene"
+    ]
+  ],
+  "rules": [
+    {
+      "rule_id": "income_single.0",
+      "kind": "income_single",
+      "priority_tier": "base_domestic_rule",
+      "when": null,
+      "formula": {
+        "op": "brackets",
+        "args": [
+          {
+            "op": "gross"
+          }
+        ],
+        "bands": [
+          {
+            "lower": "0",
+            "upper": "12400",
+            "rate": "0.10"
+          },
+          {
+            "lower": "12400",
+            "upper": "50400",
+            "rate": "0.12"
+          },
+          {
+            "lower": "50400",
+            "upper": "105700",
+            "rate": "0.22"
+          },
+          {
+            "lower": "105700",
+            "upper": "201775",
+            "rate": "0.24"
+          },
+          {
+            "lower": "201775",
+            "upper": "256225",
+            "rate": "0.32"
+          },
+          {
+            "lower": "256225",
+            "upper": "640600",
+            "rate": "0.35"
+          },
+          {
+            "lower": "640600",
+            "upper": null,
+            "rate": "0.37"
+          }
+        ]
+      },
+      "explanation": "Taxable ordinary income including ordinary dividends and short gains.",
+      "rounding_mode": "ROUND_HALF_UP",
+      "scale": 2
+    },
+    {
+      "rule_id": "gain_single.0",
+      "kind": "gain_single",
+      "priority_tier": "base_domestic_rule",
+      "when": null,
+      "formula": {
+        "op": "sub",
+        "args": [
+          {
+            "op": "brackets",
+            "args": [
+              {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "number",
+                    "key": "prior_taxable"
+                  },
+                  {
+                    "op": "gross"
+                  }
+                ]
+              }
+            ],
+            "bands": [
+              {
+                "lower": "0",
+                "upper": "49450",
+                "rate": "0"
+              },
+              {
+                "lower": "49450",
+                "upper": "545500",
+                "rate": "0.15"
+              },
+              {
+                "lower": "545500",
+                "upper": null,
+                "rate": "0.20"
+              }
+            ]
+          },
+          {
+            "op": "brackets",
+            "args": [
+              {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "number",
+                    "key": "prior_taxable"
+                  },
+                  {
+                    "op": "min",
+                    "args": [
+                      {
+                        "op": "gross"
+                      },
+                      {
+                        "op": "constant",
+                        "value": "0"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "bands": [
+              {
+                "lower": "0",
+                "upper": "49450",
+                "rate": "0"
+              },
+              {
+                "lower": "49450",
+                "upper": "545500",
+                "rate": "0.15"
+              },
+              {
+                "lower": "545500",
+                "upper": null,
+                "rate": "0.20"
+              }
+            ]
+          }
+        ]
+      },
+      "explanation": "Stack qualified dividends and eligible long gains above ordinary taxable income.",
+      "rounding_mode": "ROUND_HALF_UP",
+      "scale": 2
+    },
+    {
+      "rule_id": "income_joint.0",
+      "kind": "income_joint",
+      "priority_tier": "base_domestic_rule",
+      "when": null,
+      "formula": {
+        "op": "brackets",
+        "args": [
+          {
+            "op": "gross"
+          }
+        ],
+        "bands": [
+          {
+            "lower": "0",
+            "upper": "24800",
+            "rate": "0.10"
+          },
+          {
+            "lower": "24800",
+            "upper": "100800",
+            "rate": "0.12"
+          },
+          {
+            "lower": "100800",
+            "upper": "211400",
+            "rate": "0.22"
+          },
+          {
+            "lower": "211400",
+            "upper": "403550",
+            "rate": "0.24"
+          },
+          {
+            "lower": "403550",
+            "upper": "512450",
+            "rate": "0.32"
+          },
+          {
+            "lower": "512450",
+            "upper": "768700",
+            "rate": "0.35"
+          },
+          {
+            "lower": "768700",
+            "upper": null,
+            "rate": "0.37"
+          }
+        ]
+      },
+      "explanation": "Taxable ordinary income including ordinary dividends and short gains.",
+      "rounding_mode": "ROUND_HALF_UP",
+      "scale": 2
+    },
+    {
+      "rule_id": "gain_joint.0",
+      "kind": "gain_joint",
+      "priority_tier": "base_domestic_rule",
+      "when": null,
+      "formula": {
+        "op": "sub",
+        "args": [
+          {
+            "op": "brackets",
+            "args": [
+              {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "number",
+                    "key": "prior_taxable"
+                  },
+                  {
+                    "op": "gross"
+                  }
+                ]
+              }
+            ],
+            "bands": [
+              {
+                "lower": "0",
+                "upper": "98900",
+                "rate": "0"
+              },
+              {
+                "lower": "98900",
+                "upper": "613700",
+                "rate": "0.15"
+              },
+              {
+                "lower": "613700",
+                "upper": null,
+                "rate": "0.20"
+              }
+            ]
+          },
+          {
+            "op": "brackets",
+            "args": [
+              {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "number",
+                    "key": "prior_taxable"
+                  },
+                  {
+                    "op": "min",
+                    "args": [
+                      {
+                        "op": "gross"
+                      },
+                      {
+                        "op": "constant",
+                        "value": "0"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "bands": [
+              {
+                "lower": "0",
+                "upper": "98900",
+                "rate": "0"
+              },
+              {
+                "lower": "98900",
+                "upper": "613700",
+                "rate": "0.15"
+              },
+              {
+                "lower": "613700",
+                "upper": null,
+                "rate": "0.20"
+              }
+            ]
+          }
+        ]
+      },
+      "explanation": "Stack qualified dividends and eligible long gains above ordinary taxable income.",
+      "rounding_mode": "ROUND_HALF_UP",
+      "scale": 2
+    },
+    {
+      "rule_id": "income_separate.0",
+      "kind": "income_separate",
+      "priority_tier": "base_domestic_rule",
+      "when": null,
+      "formula": {
+        "op": "brackets",
+        "args": [
+          {
+            "op": "gross"
+          }
+        ],
+        "bands": [
+          {
+            "lower": "0",
+            "upper": "12400",
+            "rate": "0.10"
+          },
+          {
+            "lower": "12400",
+            "upper": "50400",
+            "rate": "0.12"
+          },
+          {
+            "lower": "50400",
+            "upper": "105700",
+            "rate": "0.22"
+          },
+          {
+            "lower": "105700",
+            "upper": "201775",
+            "rate": "0.24"
+          },
+          {
+            "lower": "201775",
+            "upper": "256225",
+            "rate": "0.32"
+          },
+          {
+            "lower": "256225",
+            "upper": "384350",
+            "rate": "0.35"
+          },
+          {
+            "lower": "384350",
+            "upper": null,
+            "rate": "0.37"
+          }
+        ]
+      },
+      "explanation": "Taxable ordinary income including ordinary dividends and short gains.",
+      "rounding_mode": "ROUND_HALF_UP",
+      "scale": 2
+    },
+    {
+      "rule_id": "gain_separate.0",
+      "kind": "gain_separate",
+      "priority_tier": "base_domestic_rule",
+      "when": null,
+      "formula": {
+        "op": "sub",
+        "args": [
+          {
+            "op": "brackets",
+            "args": [
+              {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "number",
+                    "key": "prior_taxable"
+                  },
+                  {
+                    "op": "gross"
+                  }
+                ]
+              }
+            ],
+            "bands": [
+              {
+                "lower": "0",
+                "upper": "49450",
+                "rate": "0"
+              },
+              {
+                "lower": "49450",
+                "upper": "306850",
+                "rate": "0.15"
+              },
+              {
+                "lower": "306850",
+                "upper": null,
+                "rate": "0.20"
+              }
+            ]
+          },
+          {
+            "op": "brackets",
+            "args": [
+              {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "number",
+                    "key": "prior_taxable"
+                  },
+                  {
+                    "op": "min",
+                    "args": [
+                      {
+                        "op": "gross"
+                      },
+                      {
+                        "op": "constant",
+                        "value": "0"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "bands": [
+              {
+                "lower": "0",
+                "upper": "49450",
+                "rate": "0"
+              },
+              {
+                "lower": "49450",
+                "upper": "306850",
+                "rate": "0.15"
+              },
+              {
+                "lower": "306850",
+                "upper": null,
+                "rate": "0.20"
+              }
+            ]
+          }
+        ]
+      },
+      "explanation": "Stack qualified dividends and eligible long gains above ordinary taxable income.",
+      "rounding_mode": "ROUND_HALF_UP",
+      "scale": 2
+    },
+    {
+      "rule_id": "income_head.0",
+      "kind": "income_head",
+      "priority_tier": "base_domestic_rule",
+      "when": null,
+      "formula": {
+        "op": "brackets",
+        "args": [
+          {
+            "op": "gross"
+          }
+        ],
+        "bands": [
+          {
+            "lower": "0",
+            "upper": "17700",
+            "rate": "0.10"
+          },
+          {
+            "lower": "17700",
+            "upper": "67450",
+            "rate": "0.12"
+          },
+          {
+            "lower": "67450",
+            "upper": "105700",
+            "rate": "0.22"
+          },
+          {
+            "lower": "105700",
+            "upper": "201750",
+            "rate": "0.24"
+          },
+          {
+            "lower": "201750",
+            "upper": "256200",
+            "rate": "0.32"
+          },
+          {
+            "lower": "256200",
+            "upper": "640600",
+            "rate": "0.35"
+          },
+          {
+            "lower": "640600",
+            "upper": null,
+            "rate": "0.37"
+          }
+        ]
+      },
+      "explanation": "Taxable ordinary income including ordinary dividends and short gains.",
+      "rounding_mode": "ROUND_HALF_UP",
+      "scale": 2
+    },
+    {
+      "rule_id": "gain_head.0",
+      "kind": "gain_head",
+      "priority_tier": "base_domestic_rule",
+      "when": null,
+      "formula": {
+        "op": "sub",
+        "args": [
+          {
+            "op": "brackets",
+            "args": [
+              {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "number",
+                    "key": "prior_taxable"
+                  },
+                  {
+                    "op": "gross"
+                  }
+                ]
+              }
+            ],
+            "bands": [
+              {
+                "lower": "0",
+                "upper": "66200",
+                "rate": "0"
+              },
+              {
+                "lower": "66200",
+                "upper": "579600",
+                "rate": "0.15"
+              },
+              {
+                "lower": "579600",
+                "upper": null,
+                "rate": "0.20"
+              }
+            ]
+          },
+          {
+            "op": "brackets",
+            "args": [
+              {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "number",
+                    "key": "prior_taxable"
+                  },
+                  {
+                    "op": "min",
+                    "args": [
+                      {
+                        "op": "gross"
+                      },
+                      {
+                        "op": "constant",
+                        "value": "0"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "bands": [
+              {
+                "lower": "0",
+                "upper": "66200",
+                "rate": "0"
+              },
+              {
+                "lower": "66200",
+                "upper": "579600",
+                "rate": "0.15"
+              },
+              {
+                "lower": "579600",
+                "upper": null,
+                "rate": "0.20"
+              }
+            ]
+          }
+        ]
+      },
+      "explanation": "Stack qualified dividends and eligible long gains above ordinary taxable income.",
+      "rounding_mode": "ROUND_HALF_UP",
+      "scale": 2
+    },
+    {
+      "rule_id": "dividend_wht.0",
+      "kind": "dividend_wht",
+      "priority_tier": "base_domestic_rule",
+      "when": null,
+      "formula": {
+        "op": "mul",
+        "args": [
+          {
+            "op": "gross"
+          },
+          {
+            "op": "constant",
+            "value": "0.30"
+          }
+        ]
+      },
+      "explanation": "Foreign portfolio dividend, statutory withholding.",
+      "rounding_mode": "ROUND_HALF_UP",
+      "scale": 2
+    },
+    {
+      "rule_id": "dividend_wht.1",
+      "kind": "dividend_wht",
+      "priority_tier": "status_or_holding_override",
+      "when": {
+        "op": "is",
+        "key": "w9",
+        "value": "valid"
+      },
+      "formula": {
+        "op": "constant",
+        "value": "0"
+      },
+      "explanation": "US person with certified W-9 outside foreign withholding.",
+      "rounding_mode": "ROUND_HALF_UP",
+      "scale": 2
+    },
+    {
+      "rule_id": "dividend_wht.2",
+      "kind": "dividend_wht",
+      "priority_tier": "treaty_dtt_override",
+      "when": {
+        "op": "is",
+        "key": "portfolio_uk_company",
+        "value": "yes"
+      },
+      "formula": {
+        "op": "mul",
+        "args": [
+          {
+            "op": "gross"
+          },
+          {
+            "op": "constant",
+            "value": "0.15"
+          }
+        ]
+      },
+      "explanation": "UK portfolio company treaty claim before documentation checks.",
+      "rounding_mode": "ROUND_HALF_UP",
+      "scale": 2
+    },
+    {
+      "rule_id": "dividend_wht.3",
+      "kind": "dividend_wht",
+      "priority_tier": "anti_abuse_or_missing_doc_fallback",
+      "when": {
+        "op": "and",
+        "args": [
+          {
+            "op": "is",
+            "key": "portfolio_uk_company",
+            "value": "yes"
+          },
+          {
+            "op": "not",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "is",
+                    "key": "w8bene",
+                    "value": "valid"
+                  },
+                  {
+                    "op": "and",
+                    "args": [
+                      {
+                        "op": "is",
+                        "key": "lob",
+                        "value": "pass"
+                      },
+                      {
+                        "op": "is",
+                        "key": "ppt",
+                        "value": "pass"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "formula": {
+        "op": "mul",
+        "args": [
+          {
+            "op": "gross"
+          },
+          {
+            "op": "constant",
+            "value": "0.30"
+          }
+        ]
+      },
+      "explanation": "Restore statutory withholding for unsupported relief.",
+      "rounding_mode": "ROUND_HALF_UP",
+      "scale": 2
+    }
+  ],
+  "forbidden_pairs": [
+    [
+      "w9",
+      "valid",
+      "portfolio_uk_company",
+      "yes"
+    ],
+    [
+      "w9",
+      "valid",
+      "w8bene",
+      "valid"
+    ]
+  ]
+}

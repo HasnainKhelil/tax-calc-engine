@@ -1,0 +1,507 @@
+{
+  "jurisdiction": "pk",
+  "tax_year": "2026-27",
+  "version": "pk-2026-27.1",
+  "effective_from": "2026-07-01",
+  "effective_to": "2027-06-30",
+  "enacted_date": "2026-06-26",
+  "currency": "PKR",
+  "authority": "FBR",
+  "statutory_citation": "ITO 2001 First Schedule Part I Div I and VII, ss 37A, 150 and 151A, Finance Act 2026",
+  "source_url": "https://download1.fbr.gov.pk/Docs/20266291261044366FinanceAct2026.pdf",
+  "last_verified": "2026-12-17",
+  "verification_status": "illustrative",
+  "settings": [
+    [
+      "section_4AB_salary",
+      "withdrawn"
+    ],
+    [
+      "section_7E",
+      "omitted"
+    ],
+    [
+      "wht",
+      "https://www.fbr.gov.pk/withholding-tax-rate-card/174298/174301"
+    ],
+    [
+      "collection",
+      "https://beta.nccpl.com.pk/cgt"
+    ]
+  ],
+  "rules": [
+    {
+      "rule_id": "salary.0",
+      "kind": "salary",
+      "priority_tier": "base_domestic_rule",
+      "when": null,
+      "formula": {
+        "op": "brackets",
+        "args": [
+          {
+            "op": "gross"
+          }
+        ],
+        "bands": [
+          {
+            "lower": "0",
+            "upper": "600000",
+            "rate": "0"
+          },
+          {
+            "lower": "600000",
+            "upper": "1200000",
+            "rate": "0.01"
+          },
+          {
+            "lower": "1200000",
+            "upper": "2200000",
+            "rate": "0.11"
+          },
+          {
+            "lower": "2200000",
+            "upper": "3200000",
+            "rate": "0.20"
+          },
+          {
+            "lower": "3200000",
+            "upper": "4100000",
+            "rate": "0.25"
+          },
+          {
+            "lower": "4100000",
+            "upper": "5600000",
+            "rate": "0.29"
+          },
+          {
+            "lower": "5600000",
+            "upper": "7000000",
+            "rate": "0.32"
+          },
+          {
+            "lower": "7000000",
+            "upper": null,
+            "rate": "0.35"
+          }
+        ]
+      },
+      "explanation": "Salaried individual annual taxable income, no salary surcharge.",
+      "rounding_mode": "ROUND_HALF_UP",
+      "scale": 2
+    },
+    {
+      "rule_id": "dividend.0",
+      "kind": "dividend",
+      "priority_tier": "base_domestic_rule",
+      "when": null,
+      "formula": {
+        "op": "mul",
+        "args": [
+          {
+            "op": "gross"
+          },
+          {
+            "op": "lookup",
+            "key": "atl",
+            "table": [
+              [
+                "ATL",
+                "0.15"
+              ],
+              [
+                "Non-ATL",
+                "0.30"
+              ]
+            ]
+          }
+        ]
+      },
+      "explanation": "Standard section 150 distribution using dated ATL evidence.",
+      "rounding_mode": "ROUND_HALF_UP",
+      "scale": 2
+    },
+    {
+      "rule_id": "fund.0",
+      "kind": "fund",
+      "priority_tier": "base_domestic_rule",
+      "when": null,
+      "formula": {
+        "op": "weighted_sum",
+        "args": [
+          {
+            "op": "mul",
+            "args": [
+              {
+                "op": "gross"
+              },
+              {
+                "op": "number",
+                "key": "debt_share"
+              }
+            ]
+          },
+          {
+            "op": "constant",
+            "value": "0.25"
+          },
+          {
+            "op": "mul",
+            "args": [
+              {
+                "op": "gross"
+              },
+              {
+                "op": "sub",
+                "args": [
+                  {
+                    "op": "constant",
+                    "value": "1"
+                  },
+                  {
+                    "op": "number",
+                    "key": "debt_share"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "constant",
+            "value": "0.15"
+          }
+        ]
+      },
+      "explanation": "Eligible investor, dividend allocated between debt and equity.",
+      "rounding_mode": "ROUND_HALF_UP",
+      "scale": 2
+    },
+    {
+      "rule_id": "debt_wht.0",
+      "kind": "debt_wht",
+      "priority_tier": "base_domestic_rule",
+      "when": null,
+      "formula": {
+        "op": "mul",
+        "args": [
+          {
+            "op": "gross"
+          },
+          {
+            "op": "constant",
+            "value": "0.20"
+          }
+        ]
+      },
+      "explanation": "Illustrative qualifying non-exchange debt gain withholding.",
+      "rounding_mode": "ROUND_HALF_UP",
+      "scale": 2
+    },
+    {
+      "rule_id": "listed_gain.0",
+      "kind": "listed_gain",
+      "priority_tier": "base_domestic_rule",
+      "when": null,
+      "formula": {
+        "op": "mul",
+        "args": [
+          {
+            "op": "gross"
+          },
+          {
+            "op": "if",
+            "args": [
+              {
+                "op": "before",
+                "key": "acquired",
+                "value": "2013-07-01"
+              },
+              {
+                "op": "constant",
+                "value": "0"
+              },
+              {
+                "op": "if",
+                "args": [
+                  {
+                    "op": "before",
+                    "key": "acquired",
+                    "value": "2022-07-01"
+                  },
+                  {
+                    "op": "constant",
+                    "value": "0.125"
+                  },
+                  {
+                    "op": "if",
+                    "args": [
+                      {
+                        "op": "before",
+                        "key": "acquired",
+                        "value": "2024-07-01"
+                      },
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "op": "if",
+                            "args": [
+                              {
+                                "op": "le",
+                                "args": [
+                                  {
+                                    "op": "number",
+                                    "key": "holding_years"
+                                  },
+                                  {
+                                    "op": "constant",
+                                    "value": "1"
+                                  }
+                                ]
+                              },
+                              {
+                                "op": "constant",
+                                "value": "0.15"
+                              },
+                              {
+                                "op": "if",
+                                "args": [
+                                  {
+                                    "op": "le",
+                                    "args": [
+                                      {
+                                        "op": "number",
+                                        "key": "holding_years"
+                                      },
+                                      {
+                                        "op": "constant",
+                                        "value": "2"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "op": "constant",
+                                    "value": "0.125"
+                                  },
+                                  {
+                                    "op": "if",
+                                    "args": [
+                                      {
+                                        "op": "le",
+                                        "args": [
+                                          {
+                                            "op": "number",
+                                            "key": "holding_years"
+                                          },
+                                          {
+                                            "op": "constant",
+                                            "value": "3"
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "op": "constant",
+                                        "value": "0.10"
+                                      },
+                                      {
+                                        "op": "if",
+                                        "args": [
+                                          {
+                                            "op": "le",
+                                            "args": [
+                                              {
+                                                "op": "number",
+                                                "key": "holding_years"
+                                              },
+                                              {
+                                                "op": "constant",
+                                                "value": "4"
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "op": "constant",
+                                            "value": "0.075"
+                                          },
+                                          {
+                                            "op": "if",
+                                            "args": [
+                                              {
+                                                "op": "le",
+                                                "args": [
+                                                  {
+                                                    "op": "number",
+                                                    "key": "holding_years"
+                                                  },
+                                                  {
+                                                    "op": "constant",
+                                                    "value": "5"
+                                                  }
+                                                ]
+                                              },
+                                              {
+                                                "op": "constant",
+                                                "value": "0.05"
+                                              },
+                                              {
+                                                "op": "if",
+                                                "args": [
+                                                  {
+                                                    "op": "le",
+                                                    "args": [
+                                                      {
+                                                        "op": "number",
+                                                        "key": "holding_years"
+                                                      },
+                                                      {
+                                                        "op": "constant",
+                                                        "value": "6"
+                                                      }
+                                                    ]
+                                                  },
+                                                  {
+                                                    "op": "constant",
+                                                    "value": "0.025"
+                                                  },
+                                                  {
+                                                    "op": "constant",
+                                                    "value": "0"
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "op": "lookup",
+                            "key": "atl",
+                            "table": [
+                              [
+                                "ATL",
+                                "1"
+                              ],
+                              [
+                                "Non-ATL",
+                                "2"
+                              ]
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "op": "constant",
+                        "value": "0.15"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "explanation": "Listed securities collection estimate by acquisition cohort.",
+      "rounding_mode": "ROUND_HALF_UP",
+      "scale": 2
+    },
+    {
+      "rule_id": "listed_gain.1",
+      "kind": "listed_gain",
+      "priority_tier": "status_or_holding_override",
+      "when": {
+        "op": "and",
+        "args": [
+          {
+            "op": "not",
+            "args": [
+              {
+                "op": "before",
+                "key": "acquired",
+                "value": "2024-07-01"
+              }
+            ]
+          },
+          {
+            "op": "and",
+            "args": [
+              {
+                "op": "is",
+                "key": "atl",
+                "value": "Non-ATL"
+              },
+              {
+                "op": "is",
+                "key": "basis",
+                "value": "assessment"
+              }
+            ]
+          }
+        ]
+      },
+      "formula": {
+        "op": "mul",
+        "args": [
+          {
+            "op": "gross"
+          },
+          {
+            "op": "max",
+            "args": [
+              {
+                "op": "constant",
+                "value": "0.15"
+              },
+              {
+                "op": "number",
+                "key": "assessed_rate"
+              }
+            ]
+          }
+        ]
+      },
+      "explanation": "Non-ATL final assessment scenario using supplied applicable slab rate, distinct from collection.",
+      "rounding_mode": "ROUND_HALF_UP",
+      "scale": 2
+    }
+  ],
+  "bounds": [
+    [
+      "debt_share",
+      "0",
+      "1"
+    ],
+    [
+      "assessed_rate",
+      "0",
+      "1"
+    ]
+  ],
+  "choices": [
+    [
+      "atl",
+      [
+        "ATL",
+        "Non-ATL"
+      ]
+    ],
+    [
+      "basis",
+      [
+        "assessment",
+        "collection"
+      ]
+    ]
+  ],
+  "requirements": [
+    [
+      "listed_gain",
+      "atl"
+    ]
+  ]
+}

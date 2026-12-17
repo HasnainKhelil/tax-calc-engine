@@ -1,0 +1,157 @@
+{
+  "jurisdiction": "pk",
+  "tax_year": "2025-26",
+  "version": "pk-2025-26.1",
+  "effective_from": "2025-07-01",
+  "effective_to": "2026-06-30",
+  "enacted_date": "2025-06-27",
+  "currency": "PKR",
+  "authority": "FBR",
+  "statutory_citation": "Finance Act 2025, First Schedule Part I Div I, ss 4AB, 7E, 150",
+  "source_url": "https://download1.fbr.gov.pk/Docs/2025629106147620FInanceAct2025.pdf",
+  "last_verified": "2026-12-17",
+  "verification_status": "illustrative",
+  "settings": [
+    [
+      "section_4AB_salary",
+      "active"
+    ],
+    [
+      "section_7E",
+      "active"
+    ]
+  ],
+  "rules": [
+    {
+      "rule_id": "salary.0",
+      "kind": "salary",
+      "priority_tier": "base_domestic_rule",
+      "when": null,
+      "formula": {
+        "op": "mul",
+        "args": [
+          {
+            "op": "brackets",
+            "args": [
+              {
+                "op": "gross"
+              }
+            ],
+            "bands": [
+              {
+                "lower": "0",
+                "upper": "600000",
+                "rate": "0"
+              },
+              {
+                "lower": "600000",
+                "upper": "1200000",
+                "rate": "0.01"
+              },
+              {
+                "lower": "1200000",
+                "upper": "2200000",
+                "rate": "0.11"
+              },
+              {
+                "lower": "2200000",
+                "upper": "3200000",
+                "rate": "0.23"
+              },
+              {
+                "lower": "3200000",
+                "upper": "4100000",
+                "rate": "0.30"
+              },
+              {
+                "lower": "4100000",
+                "upper": null,
+                "rate": "0.35"
+              }
+            ]
+          },
+          {
+            "op": "if",
+            "args": [
+              {
+                "op": "gt",
+                "args": [
+                  {
+                    "op": "gross"
+                  },
+                  {
+                    "op": "constant",
+                    "value": "10000000"
+                  }
+                ]
+              },
+              {
+                "op": "constant",
+                "value": "1.09"
+              },
+              {
+                "op": "constant",
+                "value": "1"
+              }
+            ]
+          }
+        ]
+      },
+      "explanation": "Apply salary surcharge above ten million.",
+      "rounding_mode": "ROUND_HALF_UP",
+      "scale": 2
+    },
+    {
+      "rule_id": "deemed_income_tax.0",
+      "kind": "deemed_income_tax",
+      "priority_tier": "base_domestic_rule",
+      "when": null,
+      "formula": {
+        "op": "mul",
+        "args": [
+          {
+            "op": "gross"
+          },
+          {
+            "op": "constant",
+            "value": "0.20"
+          }
+        ]
+      },
+      "explanation": "On already determined taxable deemed income under section 7E.",
+      "rounding_mode": "ROUND_HALF_UP",
+      "scale": 2
+    },
+    {
+      "rule_id": "dividend.0",
+      "kind": "dividend",
+      "priority_tier": "base_domestic_rule",
+      "when": null,
+      "formula": {
+        "op": "mul",
+        "args": [
+          {
+            "op": "gross"
+          },
+          {
+            "op": "lookup",
+            "key": "atl",
+            "table": [
+              [
+                "ATL",
+                "0.15"
+              ],
+              [
+                "Non-ATL",
+                "0.30"
+              ]
+            ]
+          }
+        ]
+      },
+      "explanation": "Standard distribution by dated status.",
+      "rounding_mode": "ROUND_HALF_UP",
+      "scale": 2
+    }
+  ]
+}

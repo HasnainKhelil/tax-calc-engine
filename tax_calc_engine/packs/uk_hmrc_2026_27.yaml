@@ -1,0 +1,349 @@
+{
+  "jurisdiction": "uk",
+  "tax_year": "2026-27",
+  "version": "uk-2026-27.1",
+  "effective_from": "2026-04-06",
+  "effective_to": "2027-04-05",
+  "enacted_date": "2026-03-18",
+  "currency": "GBP",
+  "authority": "HMRC",
+  "statutory_citation": "Finance Act 2026 Part 1, ITA 2007 ss 10, 13, 35, TCGA 1992 ss 1H, 169N, FA 1986 s 87",
+  "source_url": "https://www.gov.uk/government/publications/budget-2026-overview-of-tax-legislation-and-rates-ootlar/annex-a-rates-and-allowances",
+  "last_verified": "2026-12-17",
+  "verification_status": "illustrative",
+  "settings": [
+    [
+      "share_pool",
+      "same_day,30_day,section_104"
+    ],
+    [
+      "badr_limit",
+      "1000000"
+    ],
+    [
+      "proposed_limit_2027_04_06",
+      "500000"
+    ],
+    [
+      "cgt_source",
+      "https://www.gov.uk/capital-gains-tax/rates"
+    ]
+  ],
+  "rules": [
+    {
+      "rule_id": "income.0",
+      "kind": "income",
+      "priority_tier": "base_domestic_rule",
+      "when": null,
+      "formula": {
+        "op": "brackets",
+        "args": [
+          {
+            "op": "max",
+            "args": [
+              {
+                "op": "constant",
+                "value": "0"
+              },
+              {
+                "op": "sub",
+                "args": [
+                  {
+                    "op": "gross"
+                  },
+                  {
+                    "op": "clamp",
+                    "args": [
+                      {
+                        "op": "sub",
+                        "args": [
+                          {
+                            "op": "constant",
+                            "value": "12570"
+                          },
+                          {
+                            "op": "proportion",
+                            "args": [
+                              {
+                                "op": "max",
+                                "args": [
+                                  {
+                                    "op": "constant",
+                                    "value": "0"
+                                  },
+                                  {
+                                    "op": "sub",
+                                    "args": [
+                                      {
+                                        "op": "gross"
+                                      },
+                                      {
+                                        "op": "constant",
+                                        "value": "100000"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "op": "constant",
+                                "value": "2"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "op": "constant",
+                        "value": "0"
+                      },
+                      {
+                        "op": "constant",
+                        "value": "12570"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "bands": [
+          {
+            "lower": "0",
+            "upper": "37700",
+            "rate": "0.20"
+          },
+          {
+            "lower": "37700",
+            "upper": "125140",
+            "rate": "0.40"
+          },
+          {
+            "lower": "125140",
+            "upper": null,
+            "rate": "0.45"
+          }
+        ]
+      },
+      "explanation": "Deduct tapered personal allowance, then apply non-Scottish bands.",
+      "rounding_mode": "ROUND_HALF_UP",
+      "scale": 2
+    },
+    {
+      "rule_id": "dividend.0",
+      "kind": "dividend",
+      "priority_tier": "base_domestic_rule",
+      "when": null,
+      "formula": {
+        "op": "sub",
+        "args": [
+          {
+            "op": "brackets",
+            "args": [
+              {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "number",
+                    "key": "prior_taxable"
+                  },
+                  {
+                    "op": "gross"
+                  }
+                ]
+              }
+            ],
+            "bands": [
+              {
+                "lower": "0",
+                "upper": "37700",
+                "rate": "0.1075"
+              },
+              {
+                "lower": "37700",
+                "upper": "125140",
+                "rate": "0.3575"
+              },
+              {
+                "lower": "125140",
+                "upper": null,
+                "rate": "0.3935"
+              }
+            ]
+          },
+          {
+            "op": "brackets",
+            "args": [
+              {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "number",
+                    "key": "prior_taxable"
+                  },
+                  {
+                    "op": "min",
+                    "args": [
+                      {
+                        "op": "gross"
+                      },
+                      {
+                        "op": "constant",
+                        "value": "500"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "bands": [
+              {
+                "lower": "0",
+                "upper": "37700",
+                "rate": "0.1075"
+              },
+              {
+                "lower": "37700",
+                "upper": "125140",
+                "rate": "0.3575"
+              },
+              {
+                "lower": "125140",
+                "upper": null,
+                "rate": "0.3935"
+              }
+            ]
+          }
+        ]
+      },
+      "explanation": "Stack dividends after unused personal allowance is accounted for. The first 500 consumes band space.",
+      "rounding_mode": "ROUND_HALF_UP",
+      "scale": 2
+    },
+    {
+      "rule_id": "gain.0",
+      "kind": "gain",
+      "priority_tier": "base_domestic_rule",
+      "when": null,
+      "formula": {
+        "op": "sub",
+        "args": [
+          {
+            "op": "brackets",
+            "args": [
+              {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "number",
+                    "key": "prior_taxable"
+                  },
+                  {
+                    "op": "max",
+                    "args": [
+                      {
+                        "op": "constant",
+                        "value": "0"
+                      },
+                      {
+                        "op": "sub",
+                        "args": [
+                          {
+                            "op": "gross"
+                          },
+                          {
+                            "op": "constant",
+                            "value": "3000"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "bands": [
+              {
+                "lower": "0",
+                "upper": "37700",
+                "rate": "0.18"
+              },
+              {
+                "lower": "37700",
+                "upper": null,
+                "rate": "0.24"
+              }
+            ]
+          },
+          {
+            "op": "brackets",
+            "args": [
+              {
+                "op": "number",
+                "key": "prior_taxable"
+              }
+            ],
+            "bands": [
+              {
+                "lower": "0",
+                "upper": "37700",
+                "rate": "0.18"
+              },
+              {
+                "lower": "37700",
+                "upper": null,
+                "rate": "0.24"
+              }
+            ]
+          }
+        ]
+      },
+      "explanation": "Deduct the annual exemption and use remaining basic band.",
+      "rounding_mode": "ROUND_HALF_UP",
+      "scale": 2
+    },
+    {
+      "rule_id": "badr.0",
+      "kind": "badr",
+      "priority_tier": "base_domestic_rule",
+      "when": null,
+      "formula": {
+        "op": "mul",
+        "args": [
+          {
+            "op": "gross"
+          },
+          {
+            "op": "constant",
+            "value": "0.18"
+          }
+        ]
+      },
+      "explanation": "Only eligible taxable gains within remaining lifetime limit.",
+      "rounding_mode": "ROUND_HALF_UP",
+      "scale": 2
+    },
+    {
+      "rule_id": "sdrt.0",
+      "kind": "sdrt",
+      "priority_tier": "base_domestic_rule",
+      "when": null,
+      "formula": {
+        "op": "mul",
+        "args": [
+          {
+            "op": "gross"
+          },
+          {
+            "op": "constant",
+            "value": "0.005"
+          }
+        ]
+      },
+      "explanation": "Standard chargeable electronic share purchase.",
+      "rounding_mode": "ROUND_HALF_UP",
+      "scale": 2
+    }
+  ]
+}

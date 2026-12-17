@@ -4,10 +4,30 @@ from datetime import date
 from decimal import Context, Decimal, localcontext
 from typing import Annotated, Literal, Self
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import (
+    BaseModel,
+    BeforeValidator,
+    ConfigDict,
+    Field,
+    ValidationInfo,
+    model_validator,
+)
 
 Currency = Annotated[str, Field(pattern="^[A-Z]{3}$")]
-Number = Annotated[Decimal, Field(max_digits=38, decimal_places=14)]
+
+
+def exact(value: object, info: ValidationInfo) -> object:
+    if info.mode == "json":
+        if not isinstance(value, str):
+            raise ValueError("Supply decimals as strings")
+        try:
+            return Decimal(value)
+        except ArithmeticError as exc:
+            raise ValueError("Invalid decimal string") from exc
+    return value
+
+
+Number = Annotated[Decimal, BeforeValidator(exact), Field(max_digits=38, decimal_places=14)]
 Text = Annotated[str, Field(min_length=1, pattern=r"\S")]
 
 

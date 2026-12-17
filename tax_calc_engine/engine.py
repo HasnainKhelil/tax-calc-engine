@@ -6,6 +6,8 @@ from decimal import Context, Decimal, localcontext
 from pathlib import Path
 from typing import get_args
 
+from yaml import YAMLError
+
 from .audit import Step, TaxResult, digest
 from .domain import Request
 from .rules import PACKS, Expr, Tier, resolve
@@ -198,5 +200,5 @@ def verify_audit_trail(result: TaxResult, *, path: Path = PACKS) -> bool:
             timestamp=result.timestamp,
         )
         return replay == result
-    except (ValueError, ArithmeticError, OSError, TypeError):
+    except (ValueError, ArithmeticError, OSError, TypeError, YAMLError):
         return False

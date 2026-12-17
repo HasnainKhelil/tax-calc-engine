@@ -199,7 +199,11 @@ def parse(raw: bytes) -> Pack:
         if isinstance(node, MappingNode):
             seen: set[str] = set()
             for key, val in node.value:
-                if key.tag != "tag:yaml.org,2002:str" or key.value in seen:
+                if (
+                    not isinstance(key.value, str)
+                    or key.tag != "tag:yaml.org,2002:str"
+                    or key.value in seen
+                ):
                     raise ValueError("Duplicate or non-string key")
                 seen.add(key.value)
                 inspect(val)
@@ -212,7 +216,11 @@ def parse(raw: bytes) -> Pack:
     if root is None:
         raise ValueError("Empty pack")
     inspect(root)
-    return Pack.model_validate_json(json.dumps(yaml.safe_load(raw), allow_nan=False))
+    try:
+        payload = json.dumps(yaml.safe_load(raw), allow_nan=False)
+    except TypeError as exc:
+        raise ValueError("Quote dates and use JSON-compatible scalars") from exc
+    return Pack.model_validate_json(payload)
 
 
 PACKS = Path(__file__).with_name("packs")
@@ -220,7 +228,7 @@ PACKS = Path(__file__).with_name("packs")
 
 def catalogue(path: Path = PACKS) -> list[tuple[Pack, str]]:
     rows = []
-    for file in sorted(path.rglob("*.yaml")):
+    for file in sorted(f for f in path.rglob("*") if f.suffix in {".yaml", ".yml", ".json"}):
         raw = file.read_bytes()
         rows.append((parse(raw), sha256(raw).hexdigest()))
     if not rows:
